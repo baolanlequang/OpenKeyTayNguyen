@@ -83,7 +83,7 @@ map<Uint16, vector<vector<Uint16>>> _vowel = {
             
             {KEY_A, KEY_P},
             {KEY_A, KEY_T},
-            {KEY_A, KEY_M},
+            {KEY_A, KEY_M},                       
             
             {KEY_A, KEY_N},
             {KEY_A},
@@ -91,6 +91,43 @@ map<Uint16, vector<vector<Uint16>>> _vowel = {
             {KEY_A, KEY_C, KEY_H}, {KEY_A, KEY_K | END_CONSONANT_MASK},
             
             {KEY_O},
+            {KEY_U, KEY_U}
+        }
+    }
+};
+
+map<Uint16, vector<vector<Uint16>>> _vowelForTN = {
+    {
+        KEY_A, {
+            //{KEY_A, KEY_U},
+            {KEY_A}
+        }
+    }, {
+        KEY_O, {
+            //{KEY_O, KEY_I},
+            //{KEY_O, KEY_S},
+            {KEY_O}
+        }
+    }, {
+        KEY_E, {
+            //{KEY_E, KEY_U},
+            {KEY_E}
+        }
+    }, {
+        KEY_W, {        
+            {KEY_O, KEY_I},   
+            {KEY_O, KEY_A},
+            {KEY_O},
+
+            {KEY_E, KEY_U},
+
+            {KEY_A, KEY_I},
+            {KEY_A},
+
+            {KEY_U, KEY_O, KEY_I},
+            {KEY_U, KEY_A},
+            {KEY_U, KEY_I},
+            {KEY_U},
             {KEY_U, KEY_U}
         }
     }
@@ -241,6 +278,18 @@ vector<vector<Uint16>> _consonantD = {
     {KEY_D}
 };
 
+vector<vector<Uint16>> _consonantC = {
+    {KEY_C}
+};
+
+vector<vector<Uint16>> _consonantN = {
+    {KEY_N}
+};
+
+vector<vector<Uint16>> _consonantB = {
+    {KEY_B}
+};
+
 map<Uint16, vector<vector<Uint16>>> _vowelForMark = {
     {
         KEY_A, {
@@ -330,6 +379,39 @@ map<Uint16, vector<vector<Uint16>>> _vowelForMark = {
     }
 };
 
+map<Uint16, vector<vector<Uint16>>> _vowelForMarkForTN = {
+    {
+        KEY_A, {
+            {KEY_A},{KEY_O},
+            {KEY_A},{KEY_I},
+            {KEY_A},
+        }
+    },  {
+        KEY_O, {
+            {KEY_O, KEY_I},
+            {KEY_O}
+        }
+    }, {
+        KEY_E, {
+            {KEY_E, KEY_O},
+            {KEY_E}
+        }
+    }, {
+        KEY_I, {
+            {KEY_I, KEY_U},
+            {KEY_I, KEY_O},           
+            {KEY_I},
+        }
+    }, {
+        KEY_U, {       
+            { KEY_U, KEY_A, KEY_I},
+            { KEY_U, KEY_E},
+            { KEY_U, KEY_I},
+            { KEY_U}
+        }
+    }
+};
+
 vector<vector<Uint16>> _consonantTable = {
     { KEY_N, KEY_G, KEY_H },
     { KEY_P, KEY_H },
@@ -406,6 +488,7 @@ map<Uint16, vector<Uint16>> _quickEndConsonant = {
  * 2: VNI
  * 3: Unicode Compound
  * 4: Vietnamese Locale CP 1258
+ * 5: Unicode Compound
  */
 map<Uint32, vector<Uint16>> _codeTable[] = {
     {
@@ -486,11 +569,32 @@ map<Uint32, vector<Uint16>> _codeTable[] = {
         { KEY_E|TONE_MASK,  {0xECCA, 0xECEA, 0xCCCA, 0xCCEA, 0xD2CA, 0xD2EA, 0xDECA, 0xDEEA, 0xF2CA, 0xF2EA}},
         { KEY_I,            {0xEC49, 0xEC69, 0xCC49, 0xCC69, 0xD249, 0xD269, 0xDE49, 0xDE69, 0xF249, 0xF269}},
         { KEY_Y,            {0xEC59, 0xEC79, 0xCC59, 0xCC79, 0xD259, 0xD279, 0xDE59, 0xDE79, 0xF259, 0xF279}},
+    },
+    {   //Unicode Compound TN  {Â, â, Ă, ă, (Á, á, À, à, Ả, ả, Ã, ã, Ạ, ạ)
+        { KEY_A,              {0x00C2, 0x00E2, 0x0102, 0x0103, 0x2041, 0x2061, 0x4041, 0x4061, 0x6041, 0x6061, 0x8041, 0x8061, 0xA041, 0xA061}},
+        { KEY_O,              {0x00D4, 0x00F4, 0x01A0, 0x01A1, 0x204F, 0x206F, 0x404F, 0x406F, 0x604F, 0x606F, 0x804F, 0x806F, 0xA04F, 0xA06F}},
+        { KEY_U,              {0x0000, 0x0000, 0x01AF, 0x01B0, 0x2055, 0x2075, 0x4055, 0x4075, 0x6055, 0x6075, 0x8055, 0x8075, 0xA055, 0xA075}},
+        { KEY_E,              {0x00CA, 0x00EA, 0x0000, 0x0000, 0x2045, 0x2065, 0x4045, 0x4065, 0x6045, 0x6065, 0x8045, 0x8065, 0xA045, 0xA065}},
+        { KEY_D,              {0x0110, 0x0111}},
+        { KEY_C,              {0x010C, 0x010D}},
+        { KEY_N,              {0x00D1, 0x00F1}},
+        { KEY_B,              {0x0243, 0x0180}},
+        { KEY_A | TONE_MASK,  {0x20C2, 0x20E2, 0x40C2, 0x40E2, 0x60C2, 0x60E2, 0x80C2, 0x80E2, 0xA0C2, 0xA0E2}},
+        { KEY_A | TONEW_MASK, {0x2102, 0x2103, 0x4102, 0x4103, 0x6102, 0x6103, 0x8102, 0x8103, 0xA102, 0xA103}},
+        { KEY_O | TONE_MASK,  {0x20D4, 0x20F4, 0x40D4, 0x40F4, 0x60D4, 0x60F4, 0x80D4, 0x80F4, 0xA0D4, 0xA0F4}},
+        { KEY_O | TONEW_MASK, {0x21A0, 0x21A1, 0x41A0, 0x41A1, 0x61A0, 0x61A1, 0x81A0, 0x81A1, 0xA1A0, 0xA1A1}},
+        { KEY_U | TONEW_MASK, {0x21AF, 0x21B0, 0x41AF, 0x41B0, 0x61AF, 0x61B0, 0x81AF, 0x81B0, 0xA1AF, 0xA1B0}},
+        { KEY_E | TONE_MASK,  {0x20CA, 0x20EA, 0x40CA, 0x40EA, 0x60CA, 0x60EA, 0x80CA, 0x80EA, 0xA0CA, 0xA0EA}},
+        { KEY_I,              {0x2049, 0x2069, 0x4049, 0x4069, 0x6049, 0x6069, 0x8049, 0x8069, 0xA049, 0xA069}},
+        { KEY_Y,              {0x2059, 0x2079, 0x4059, 0x4079, 0x6059, 0x6079, 0x8059, 0x8079, 0xA059, 0xA079}},
     }
 };
 
 // sắc, huyền, hỏi, ngã, nặng - for Unicode Compound
 Uint16 _unicodeCompoundMark[] = {0x0301, 0x0300, 0x0309, 0x0303, 0x0323};
+
+// dấu trăng lưỡi liềm Â Ô Ê, dấu trăng lưỡi liềm THƯỜNG - for Unicode Compound Tay Nguyen
+Uint16 _unicodeCompoundMarkForTN[] = {0x033D, 0x0306};
 
 //for quick telex
 map<Uint32, vector<Uint16>> _quickTelex = {

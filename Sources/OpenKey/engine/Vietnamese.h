@@ -17,9 +17,14 @@ using namespace std;
 extern Uint16 douKey[2][2];
 
 extern map<Uint16, vector<vector<Uint16>>> _vowel;
+extern map<Uint16, vector<vector<Uint16>>> _vowelForTN;
 extern map<Uint16, vector<vector<Uint32>>> _vowelCombine;
 extern map<Uint16, vector<vector<Uint16>>> _vowelForMark;
+extern map<Uint16, vector<vector<Uint16>>> _vowelForMarkForTN;
 extern vector<vector<Uint16>> _consonantD;
+extern vector<vector<Uint16>> _consonantC;
+extern vector<vector<Uint16>> _consonantN;
+extern vector<vector<Uint16>> _consonantB;
 extern vector<vector<Uint16>> _consonantTable;
 extern vector<vector<Uint16>> _endConsonantTable;
 extern vector<Uint16> _standaloneWbad;
@@ -27,6 +32,7 @@ extern vector<vector<Uint16>> _doubleWAllowed;
 
 extern map<Uint32, vector<Uint16>> _codeTable[];
 extern Uint16 _unicodeCompoundMark[];
+extern Uint16 _unicodeCompoundMarkForTN[];
 
 extern map<Uint32, vector<Uint16>> _quickTelex;
 extern map<Uint16, vector<Uint16>> _quickStartConsonant;
