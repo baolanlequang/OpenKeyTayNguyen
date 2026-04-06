@@ -82,6 +82,8 @@ extern bool convertToolDontAlertWhenCompleted;
     NSMenuItem* mnuUnicode;
     NSMenuItem* mnuTCVN;
     NSMenuItem* mnuVNIWindows;
+    NSMenuItem* mnuUnicodeTN;
+    NSMenuItem* mnuTelexTN;
     
     NSMenuItem* mnuUnicodeComposite;
     NSMenuItem* mnuVietnameseLocaleCP1258;
@@ -201,6 +203,10 @@ extern bool convertToolDontAlertWhenCompleted;
     mnuTCVN.tag = 1;
     mnuVNIWindows = [theMenu addItemWithTitle:@"VNI Windows" action:@selector(onCodeSelected:) keyEquivalent:@""];
     mnuVNIWindows.tag = 2;
+    mnuUnicodeTN = [theMenu addItemWithTitle:@"Unicode Tây Nguyên" action:@selector(onCodeSelected:) keyEquivalent:@""];
+    mnuUnicodeTN.tag = 3;
+    mnuTelexTN = [theMenu addItemWithTitle:@"Telex Tây Nguyên" action:@selector(onCodeSelected:) keyEquivalent:@""];
+    mnuTelexTN.tag = 4;
     NSMenuItem* menuCode = [theMenu addItemWithTitle:@"Bảng mã khác" action:nil keyEquivalent:@""];
     
     [theMenu addItem:[NSMenuItem separatorItem]];
